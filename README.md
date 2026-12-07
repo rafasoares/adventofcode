@@ -1,20 +1,26 @@
 # Rafa Soares' Advent of Code
 
-This repository contains my solutions to the Advent of
-Code challenges.
+For a general description of the repo, see [this file in the
+`main` branch](https://github.com/rafasoares/adventofcode/blob/main/README.md)
 
-I don't normally do programming challenges, but I figured Advent of Code would
-be a fun way to learn some new programming languages.
+## Rust
 
-Keep in mind that, since this is mostly a learning exercise for me, my solutions
-may not be the most efficient or elegant. However, no matter the language, I'll
-always try to write code that is clean and readable.
+This branch includes my solutions for the 2026 Advent of Code in Rust.
 
-This repository is organized in branches by year and language.
+The basic structure and some helper scripts have been copied from
+https://github.com/ChristopherBiscardi/advent-of-code, but the solutions are my
+own.
 
-In the root of each branch, there is a single project, according to the specific
-language's conventions. Inside each project, again according to the language's
-conventions, there is a module/package for each day, plus a utility
-module/package for any helper functions that are used across multiple days.
+Each day's solution is organized in its own package within the project, with
+part1 and part2 as separate libraries within each package and a corresponding
+binary.
 
-More information will be available in the README.md file of each branch.
+To generate a new day's package, run `just create day-XX` where `XX` is the day
+number. This will generate the package using `daily-template` and get the input
+[^1].
+
+To work on a day's solution, run `just work day-XX` where `XX` is the day number.
+This will start a watcher that will automatically recompile, test, and lint the
+code
+
+[^1]: Make sure to have your `SESSION` environment variable set in a `.env` file.

@@ -14,7 +14,6 @@ mod tests {
         #[case] input: &str,
         #[case] expected: &str
     ) -> miette::Result<()> {
-        todo!("haven't built test yet");
         assert_eq!(expected, process(input)?);
         Ok(())
     }

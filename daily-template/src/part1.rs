@@ -5,13 +5,17 @@ pub fn process(_input: &str) -> miette::Result<String> {
 
 #[cfg(test)]
 mod tests {
+    use rstest::rstest;
     use super::*;
 
-    #[test]
-    fn test_process() -> miette::Result<()> {
+    #[rstest]
+    #[case("", "")]
+    fn test_process(
+        #[case] input: &str,
+        #[case] expected: &str
+    ) -> miette::Result<()> {
         todo!("haven't built test yet");
-        let input = "";
-        assert_eq!("", process(input)?);
+        assert_eq!(expected, process(input)?);
         Ok(())
     }
 }
